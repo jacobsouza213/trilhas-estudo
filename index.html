@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trilhas de Estudo — Magistério</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f0f3f9;
+      --text: #182032;
+      --muted: #5b657a;
+      --border: #dce2ee;
+      --shadow: 0 8px 24px rgba(24, 32, 50, 0.06);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --card-w: 300px;
+      --card-h: 240px;
+    }
+
+    body.dark {
+      --bg: #0f141f;
+      --surface: #171f2e;
+      --surface-2: #1f293d;
+      --text: #eef2fa;
+      --muted: #9aa6be;
+      --border: #2a364d;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.btn-danger:hover {
+      background: rgba(220, 38, 38, 0.14);
+      border-color: #dc2626;
+      color: #dc2626;
+    }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.92rem;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 9px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .group-section {
+      margin-bottom: 32px;
+    }
+
+    .group-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding-left: 4px;
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .subject-card {
+      width: var(--card-w);
+      height: var(--card-h);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--subj-color, var(--accent));
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--subj-color, var(--accent));
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--subj-color, var(--accent)) 14%, transparent);
+      color: var(--subj-color, var(--accent));
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge.wip {
+      background: rgba(217, 119, 6, 0.14);
+      color: #d97706;
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 76px;
+      margin: 8px 0;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 5px;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--subj-color, var(--accent));
+    }
+
+    /* Tela interna */
+    .detail-view {
+      display: none;
+    }
+
+    .detail-view.active {
+      display: block;
+    }
+
+    .home-view.hidden {
+      display: none;
+    }
+
+    .detail-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--subj-color, var(--accent));
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .detail-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .detail-title-row h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .detail-title-row p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .wip-banner {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 48px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .wip-banner h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .wip-banner p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .topics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(24, 32, 50, 0.04);
+    }
+
+    .topic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .topic-header:hover {
+      background: var(--surface-2);
+    }
+
+    .topic-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .topic-num {
+      font-weight: 800;
+      color: var(--subj-color, var(--accent));
+      min-width: 28px;
+    }
+
+    .topic-name {
+      font-weight: 650;
+      font-size: 0.98rem;
+    }
+
+    .topic-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .chevron {
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+    }
+
+    .topic-item.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .topic-body {
+      display: none;
+      padding: 12px 18px 16px 46px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .topic-item.open .topic-body {
+      display: block;
+    }
+
+    .subtopic-row, .single-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 0.93rem;
+    }
+
+    .subtopic-code {
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 34px;
+    }
+
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--subj-color, var(--accent));
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checked-label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .search-results {
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    .search-results.active {
+      display: block;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .subject-card {
+        width: 100%;
+        max-width: 380px;
+        height: auto;
+        min-height: 210px;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .controls {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Trilhas de Estudo</h1>
+        <p>Organização por área, tópicos e progresso de revisão</p>
+      </div>
+      <div class="controls">
+        <input id="searchInput" class="search-input" type="search" placeholder="Buscar tópico ou subtópico..." />
+        <button id="btnExport" type="button" title="Exportar progresso em JSON">Exportar</button>
+        <button id="btnImport" type="button" title="Importar progresso em JSON">Importar</button>
+        <input id="importFile" type="file" accept="application/json" hidden />
+        <button id="btnReset" class="btn-danger" type="button" title="Limpar marcações">Limpar</button>
+        <button id="btnTheme" type="button" title="Alternar tema">Tema</button>
+      </div>
+    </header>
+
+    <section class="summary-bar">
+      <div id="globalStats">Carregando progresso...</div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div id="globalProgressBar" class="progress-fill"></div>
+        </div>
+        <span id="globalPct">0%</span>
+      </div>
+    </section>
+
+    <section id="searchResults" class="search-results"></section>
+
+    <main id="homeView" class="home-view"></main>
+
+    <section id="detailView" class="detail-view">
+      <div id="detailHeader" class="detail-header"></div>
+      <div id="detailContent"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "trilhas_estudo_progresso_v1";
+    const THEME_KEY = "trilhas_estudo_tema_v1";
+
+    const GROUPS = [
+      { id: "nat", title: "CIÊNCIAS DA NATUREZA" },
+      { id: "ling", title: "LINGUAGENS" },
+      { id: "edu", title: "EDUCAÇÃO E GESTÃO" },
+      { id: "aval", title: "AVALIAÇÃO E DADOS" }
+    ];
+
+    const SUBJECTS = [
+      {
+        id: "biologia",
+        group: "nat",
+        title: "Biologia",
+        color: "#16a34a",
+        icon: "leaf",
+        desc: "Conteúdos do componente curricular",
+        wip: false,
+        topics: [
+          {
+            num: "1",
+            title: "Origem da Vida e Organização dos Seres Vivos",
+            subs: [
+              { code: "1.1", text: "Origem da vida e teorias evolutivas sobre o surgimento dos seres vivos" },
+              { code: "1.2", text: "Características gerais dos seres vivos" },
+              { code: "1.3", text: "Níveis de organização biológica" },
+              { code: "1.4", text: "Método científico e produção do conhecimento biológico" }
+            ]
+          },
+          {
+            num: "2",
+            title: "Biologia Celular",
+            subs: [
+              { code: "2.1", text: "Teoria celular e tipos celulares" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "quimica",
+        group: "nat",
+        title: "Química",
+        color: "#7c3aed",
+        icon: "flask",
+        desc: "Conteúdos do componente curricular",
+        wip: false,
+        topics: [
+          { num: "1", title: "Evolução histórica da Química: da Alquimia ao nascimento da Química moderna.", subs: [] },
+          { num: "2", title: "Estudo da Matéria - Estados Físicos e suas Transformações.", subs: [] },
+          { num: "3", title: "Leis ponderais (Lavoisier, Proust, Dalton, Richter).", subs: [] },
+          { num: "4", title: "Massa atômica e massa molecular.", subs: [] },
+          { num: "5", title: "Conceito de Mol, Constante de Avogadro e Volume molar.", subs: [] },
+          { num: "6", title: "Cálculos Estequiométricos.", subs: [] },
+          {
+            num: "7",
+            title: "Estudo do Átomo.",
+            subs: [
+              { code: "7.1", text: "Modelos atômicos." },
+              { code: "7.2", text: "Evolução dos conceitos de átomo." },
+              { code: "7.3", text: "Número atômico, de massa e de nêutrons." },
+              { code: "7.4", text: "Elementos químicos." },
+              { code: "7.5", text: "Conceitos de isótopos, isóbaros e isótonos." },
+              { code: "7.6", text: "Configuração eletrônica. Orbital atômico. Números quânticos." },
+              { code: "7.7", text: "O Princípio da incerteza de Heisenberg." }
+            ]
+          },
+          {
+            num: "8",
+            title: "Tabela Periódica dos Elementos Químicos.",
+            subs: [
+              { code: "8.1", text: "Histórico da classificação periódica." },
+              { code: "8.2", text: "Lei periódica." },
+              { code: "8.3", text: "Propriedades Periódicas." },
+              { code: "8.4", text: "Classificação dos elementos." }
+            ]
+          },
+          {
+            num: "9",
+            title: "Ligações químicas.",
+            subs: [
+              { code: "9.1", text: "Ligação Iônica, ligação covalente, ligação metálica." },
+              { code: "9.2", text: "Teoria da Repulsão de pares eletrônicos e geometria molecular." },
+              { code: "9.3", text: "Polaridade das moléculas." },
+              { code: "9.4", text: "Ligações Intermoleculares." }
+            ]
+          },
+          {
+            num: "10",
+            title: "Funções Inorgânicas e aplicações.",
+            subs: [
+              { code: "10.1", text: "Ácidos." },
+              { code: "10.2", text: "Bases." },
+              { code: "10.3", text: "Sais." },
+              { code: "10.4", text: "Óxidos." }
+            ]
+          },
+          {
+            num: "11",
+            title: "Soluções e misturas.",
+            subs: [
+              { code: "11.1", text: "Caracterização das misturas." },
+              { code: "11.2", text: "Sistema homogêneo e heterogêneo." },
+              { code: "11.3", text: "Processos de separação de misturas." },
+              { code: "11.4", text: "Coeficiente de solubilidade e concentração das soluções." },
+              { code: "11.5", text: "Diluição e Mistura de soluções." },
+              { code: "11.6", text: "Propriedades coligativas das soluções." },
+              { code: "11.7", text: "Titulação." }
+            ]
+          },
+          {
+            num: "12",
+            title: "Estudo dos Gases.",
+            subs: [
+              { code: "12.1", text: "Transformações gasosas." },
+              { code: "12.2", text: "Leis físicas dos gases." },
+              { code: "12.3", text: "Misturas gasosas." }
+            ]
+          },
+          { num: "13", title: "Tipos de Reações em solução aquosa: ácido-base, precipitação, complexação.", subs: [] },
+          {
+            num: "14",
+            title: "Termoquímica.",
+            subs: [
+              { code: "14.1", text: "Reações exotérmicas e endotérmicas." },
+              { code: "14.2", text: "Entalpia." },
+              { code: "14.3", text: "Lei de Hess." },
+              { code: "14.4", text: "Entropia e Energia Livre." }
+            ]
+          },
+          {
+            num: "15",
+            title: "Cinética e equilíbrio químico.",
+            subs: [
+              { code: "15.1", text: "Velocidades e mecanismos de reação." },
+              { code: "15.2", text: "Equação de velocidade, teoria de colisões, complexo ativado, catálise." },
+              { code: "15.3", text: "Equilíbrio das soluções aquosas." },
+              { code: "15.4", text: "Fatores que alteram o equilíbrio químico." },
+              { code: "15.5", text: "Equilíbrio Ácido-base, equilíbrio de solubilidade, equilíbrio de complexação." }
+            ]
+          },
+          {
+            num: "16",
+            title: "Eletroquímica.",
+            subs: [
+              { code: "16.1", text: "Estados de oxidação." },
+              { code: "16.2", text: "Reações de óxido-redução." },
+              { code: "16.3", text: "Pilhas." },
+              { code: "16.4", text: "Eletrólise." }
+            ]
+          },
+          {
+            num: "17",
+            title: "Radioatividade.",
+            subs: [
+              { code: "17.1", text: "A descoberta radioatividade." },
+              { code: "17.2", text: "Emissões alfa, beta e gama." },
+              { code: "17.3", text: "Cinética dos decaimentos radioativos." },
+              { code: "17.4", text: "Fusão e Fissão Nuclear." }
+            ]
+          },
+          {
+            num: "18",
+            title: "Química Orgânica.",
+            subs: [
+              { code: "18.1", text: "Princípios básicos da nomenclatura orgânica." },
+              { code: "18.2", text: "Funções orgânicas, reações e mecanismos de reação." }
+            ]
+          },
+          {
+            num: "19",
+            title: "Ensino de Química.",
+            subs: [
+              { code: "19.1", text: "Conhecimento científico e habilidade didática no ensino de Química." },
+              { code: "19.2", text: "A construção do conhecimento no ensino da Química: abordagens metodológicas." },
+              { code: "19.3", text: "Materiais didáticos no ensino de Química." },
+              { code: "19.4", text: "Desenvolvimento de atividades experimentais." },
+              { code: "19.5", text: "O ensino de Química e as novas tecnologias da informação e comunicação." },
+              { code: "19.6", text: "Avaliação de aprendizagem do conhecimento químico." },
+              { code: "19.7", text: "Competências e habilidades propostas para a Química como componente curricular, com base na Base Nacional Comum Curricular (BNCC) e no Documento Curricular Referencial do Ceará (DCRC)." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "fisica",
+        group: "nat",
+        title: "Física",
+        color: "#d97706",
+        icon: "atom",
+        desc: "Espaço reservado para os conteúdos do componente",
+        wip: true,
+        topics: []
+      },
+      {
+        id: "portugues",
+        group: "ling",
+        title: "Português",
+        color: "#db2777",
+        icon: "pen",
+        desc: "Leitura, gramática, textualidade e linguagem",
+        wip: false,
+        topics: [
+          { num: "1", title: "Compreensão e interpretação de textos", subs: [] },
+          { num: "2", title: "Fatores de textualidade", subs: [] },
+          { num: "3", title: "Tipologias textuais", subs: [] },
+          { num: "4", title: "Gêneros discursivos/textuais", subs: [] },
+          { num: "5", title: "Ortografia oficial", subs: [] },
+          { num: "6", title: "Acentuação gráfica", subs: [] },
+          { num: "7", title: "Emprego das classes gramaticais", subs: [] },
+          { num: "8", title: "Formação e estrutura das palavras", subs: [] },
+          { num: "9", title: "Emprego do sinal indicativo de crase", subs: [] },
+          { num: "10", title: "Relações de coordenação e subordinação na construção dos sentidos", subs: [] },
+          { num: "11", title: "Relações sintáticas na organização da oração e do período", subs: [] },
+          { num: "12", title: "Pontuação", subs: [] },
+          { num: "13", title: "Concordância nominal e verbal", subs: [] },
+          { num: "14", title: "Regência nominal e verbal", subs: [] },
+          { num: "15", title: "Significação das palavras", subs: [] },
+          { num: "16", title: "Funções da linguagem", subs: [] }
+        ]
+      },
+      {
+        id: "educacao",
+        group: "edu",
+        title: "Educação Brasileira: Temas Educacionais e Pedagógicos",
+        color: "#1e3a8a",
+        icon: "book",
+        desc: "Legislação, didática, BNCC, DCRC e formação docente",
+        wip: false,
+        topics: [
+          {
+            num: "1",
+            title: "História da educação brasileira: do Movimento dos Pioneiros da Educação aos dias atuais",
+            subs: [
+              { code: "1.1", text: "Lei Federal nº 9.394/1996 – Lei de Diretrizes e Bases da Educação Nacional (LDB)" },
+              { code: "1.2", text: "Lei Federal nº 10.639/2003 – História e Cultura Afro-Brasileira e Africana" },
+              { code: "1.3", text: "Lei Federal nº 11.645/2008 – História e Cultura Afro-Brasileira e Indígena" },
+              { code: "1.4", text: "Planos Nacionais de Educação (PNE): 2001-2010; 2014-2025; 2026-2036" }
+            ]
+          },
+          {
+            num: "2",
+            title: "Estrutura e funcionamento da educação básica",
+            subs: [
+              { code: "2.1", text: "Tendências pedagógicas contemporâneas" },
+              { code: "2.2", text: "Gestão democrática da escola pública" },
+              { code: "2.3", text: "Projeto Político-Pedagógico (PPP)" }
+            ]
+          },
+          {
+            num: "3",
+            title: "A didática e o processo de ensino e aprendizagem",
+            subs: [
+              { code: "3.1", text: "Organização do processo didático: planejamento, estratégias, metodologias e avaliação" },
+              { code: "3.2", text: "A sala de aula como espaço de aprendizagem" },
+              { code: "3.3", text: "A didática como fundamento epistemológico do fazer docente" },
+              { code: "3.4", text: "Planejamento de curso, unidade e aula: elementos estruturantes" }
+            ]
+          },
+          {
+            num: "4",
+            title: "Principais teorias da aprendizagem",
+            subs: [
+              { code: "4.1", text: "Inatismo, comportamentalismo, behaviorismo, interacionismo e cognitivismo" },
+              { code: "4.2", text: "Bases empíricas, metodológicas e epistemológicas das teorias da aprendizagem" },
+              { code: "4.3", text: "Psicologia do desenvolvimento: aspectos históricos e biopsicossociais" },
+              { code: "4.4", text: "Temas contemporâneos: bullying, relações étnico-raciais, educação especial, educação ambiental e protagonismo juvenil" }
+            ]
+          },
+          {
+            num: "5",
+            title: "Base Nacional Comum Curricular (BNCC)",
+            subs: [
+              { code: "5.1", text: "Fundamentos e princípios que orientam a BNCC" },
+              { code: "5.2", text: "O ensino médio no contexto da educação básica" },
+              { code: "5.3", text: "Organização curricular" }
+            ]
+          },
+          {
+            num: "6",
+            title: "Professor: formação e profissão",
+            subs: [
+              { code: "6.1", text: "Base legal que orienta a formação docente" },
+              { code: "6.2", text: "A pesquisa na prática docente" },
+              { code: "6.3", text: "A dimensão ética da profissão" }
+            ]
+          },
+          {
+            num: "7",
+            title: "Educação Integral em Tempo Integral no Ensino Médio",
+            subs: [
+              { code: "7.1", text: "Marcos legais sobre Educação Integral" },
+              { code: "7.2", text: "Currículo e Educação Integral" },
+              { code: "7.3", text: "Itinerários Formativos" }
+            ]
+          },
+          {
+            num: "8",
+            title: "Avaliações externas em larga escala na educação básica",
+            subs: [
+              { code: "8.1", text: "Sistema Permanente de Avaliação da Educação Básica (SPAECE)" },
+              { code: "8.2", text: "Sistema Nacional de Avaliação da Educação Básica (SAEB)" },
+              { code: "8.3", text: "Programa Internacional de Avaliação de Estudantes (PISA)" }
+            ]
+          },
+          { num: "9", title: "Políticas de equidade no escopo do PNE 2026-2036", subs: [] },
+          { num: "10", title: "Documento Curricular Referencial do Ceará (DCRC) – Ensino Médio", subs: [] }
+        ]
+      },
+      {
+        id: "adm-publica",
+        group: "edu",
+        title: "Administração Pública",
+        color: "#0f766e",
+        icon: "building",
+        desc: "Princípios, reformas, poderes, controle e normativos do Ceará",
+        wip: false,
+        topics: [
+          { num: "1", title: "Administração pública: conceitos, princípios constitucionais e legais aplicáveis à administração pública", subs: [] },
+          { num: "2", title: "Evolução histórica das reformas administrativas no Brasil", subs: [] },
+          { num: "3", title: "Modelos da administração pública: patrimonialismo, burocrático e gerencial", subs: [] },
+          {
+            num: "4",
+            title: "Administração pública na Constituição brasileira atual",
+            subs: [
+              { code: "4.1", text: "Disposições gerais" },
+              { code: "4.2", text: "Servidores públicos" }
+            ]
+          },
+          {
+            num: "5",
+            title: "Lei nº 9.784, de 29 de janeiro de 1999",
+            subs: [
+              { code: "5.1", text: "Normas básicas sobre o processo administrativo no âmbito da Administração Federal" }
+            ]
+          },
+          {
+            num: "6",
+            title: "Organização e divisão da administração pública",
+            subs: [
+              { code: "6.1", text: "Diferença entre órgãos, fundos e entidades integrantes da Administração Pública brasileira" }
+            ]
+          },
+          {
+            num: "7",
+            title: "Administração direta e indireta",
+            subs: [
+              { code: "7.1", text: "Características da Administração Direta" },
+              { code: "7.2", text: "Características da Administração Indireta" },
+              { code: "7.3", text: "Entidades da Administração Indireta" }
+            ]
+          },
+          {
+            num: "8",
+            title: "Controle da administração pública",
+            subs: [
+              { code: "8.1", text: "Controle administrativo" },
+              { code: "8.2", text: "Controle legislativo" }
+            ]
+          },
+          {
+            num: "9",
+            title: "Poderes da administração pública",
+            subs: [
+              { code: "9.1", text: "Poder vinculado" },
+              { code: "9.2", text: "Poder discricionário" },
+              { code: "9.3", text: "Poder normativo" },
+              { code: "9.4", text: "Poder hierárquico" },
+              { code: "9.5", text: "Poder disciplinar" },
+              { code: "9.6", text: "Poder de polícia" }
+            ]
+          },
+          {
+            num: "10",
+            title: "Plano Nacional de Educação e estrutura organizacional do governo do Estado do Ceará",
+            subs: [
+              { code: "10.1", text: "Lei Federal nº 15.388, de 14 de abril de 2026" },
+              { code: "10.2", text: "Modelo de Gestão do Poder Executivo do Estado do Ceará" },
+              { code: "10.3", text: "Guia de Modelagem de Estrutura Organizacional (2ª edição, julho de 2021)" }
+            ]
+          },
+          { num: "11", title: "Código de ética e conduta da administração pública do Estado do Ceará", subs: [] },
+          { num: "12", title: "Estatuto dos servidores do Estado do Ceará", subs: [] }
+        ]
+      },
+      {
+        id: "indicadores",
+        group: "aval",
+        title: "Indicadores Educacionais",
+        color: "#0284c7",
+        icon: "chart",
+        desc: "INEP, SPAECE, SAEB, ENEM, PISA e estatísticas descritivas",
+        wip: false,
+        topics: [
+          {
+            num: "1",
+            title: "Indicadores educacionais",
+            subs: [
+              { code: "1.1", text: "O que são e para que servem" },
+              { code: "1.2", text: "Indicadores e índices no campo da política educacional" },
+              { code: "1.3", text: "Indicadores educacionais calculados pelo Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)" },
+              { code: "1.4", text: "Indicadores escolares, indicadores docentes e indicadores discentes" }
+            ]
+          },
+          {
+            num: "2",
+            title: "Indicadores de desempenho dos estudantes",
+            subs: [
+              { code: "2.1", text: "Sistema Permanente de Avaliação da Educação Básica do Ceará (Spaece)" },
+              { code: "2.2", text: "Sistema de Avaliação da Educação Básica (Saeb)" },
+              { code: "2.3", text: "Exame Nacional do Ensino Médio (Enem)" },
+              { code: "2.4", text: "Programa Internacional de Avaliação de Alunos (Pisa)" }
+            ]
+          },
+          { num: "3", title: "Leitura e interpretação de dados apresentados em formatos variados", subs: [] },
+          { num: "4", title: "Resolução de problemas com uso de estatísticas descritivas", subs: [] }
+        ]
+      }
+    ];
+
+    function iconSvg(name) {
+      const icons = {
+        leaf: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+        flask: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3"/><path d="M7.5 15h9"/></svg>',
+        atom: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-35 12 12)"/></svg>',
+        pen: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        book: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+        building: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2"/><path d="M13 7h2"/><path d="M9 11h2"/><path d="M13 11h2"/><path d="M9 15h2"/><path d="M13 15h2"/></svg>',
+        chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>'
+      };
+      return icons[name] || icons.book;
+    }
+
+    let checkedSet = new Set();
+    let currentSubjectId = null;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) checkedSet = new Set(parsed);
+        }
+      } catch (_) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedSet]));
+      } catch (_) {}
+    }
+
+    function getCheckableKeys(subject) {
+      if (subject.wip) return [];
+      const keys = [];
+      subject.topics.forEach((t, tIdx) => {
+        if (t.subs && t.subs.length > 0) {
+          t.subs.forEach((_, sIdx) => keys.push(`${subject.id}::${tIdx}::${sIdx}`));
+        } else {
+          keys.push(`${subject.id}::${tIdx}`);
+        }
+      });
+      return keys;
+    }
+
+    function subjectStats(subject) {
+      const keys = getCheckableKeys(subject);
+      const total = keys.length;
+      const done = keys.filter((k) => checkedSet.has(k)).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { done, total, pct };
+    }
+
+    function updateGlobalStats() {
+      let total = 0;
+      let done = 0;
+      SUBJECTS.forEach((s) => {
+        const st = subjectStats(s);
+        total += st.total;
+        done += st.done;
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("globalStats").textContent =
+        `Progresso geral: ${done} de ${total} itens concluídos`;
+      document.getElementById("globalProgressBar").style.width = `${pct}%`;
+      document.getElementById("globalPct").textContent = `${pct}%`;
+    }
+
+    function renderHome() {
+      const home = document.getElementById("homeView");
+      home.innerHTML = "";
+
+      GROUPS.forEach((grp) => {
+        const list = SUBJECTS.filter((s) => s.group === grp.id);
+        if (!list.length) return;
+
+        const sec = document.createElement("section");
+        sec.className = "group-section";
+
+        const heading = document.createElement("div");
+        heading.className = "group-title";
+        heading.textContent = grp.title;
+        sec.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "cards-grid";
+
+        list.forEach((subj) => {
+          const st = subjectStats(subj);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "subject-card";
+          card.style.setProperty("--subj-color", subj.color);
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="icon-box">${iconSvg(subj.icon)}</div>
+              <span class="badge ${subj.wip ? "wip" : ""}">${subj.wip ? "Em construção" : `${st.pct}% (${st.done}/${st.total})`}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${subj.title}</div>
+              <div class="card-desc">${subj.desc}</div>
+            </div>
+            <div class="card-footer">
+              <span>${subj.wip ? "Visualizar aviso" : `${subj.topics.length} tópicos`}</span>
+              <span>Abrir →</span>
+            </div>
+          `;
+          card.addEventListener("click", () => openSubject(subj.id));
+          grid.appendChild(card);
+        });
+
+        sec.appendChild(grid);
+        home.appendChild(sec);
+      });
+    }
+
+    function openSubject(id) {
+      const subj = SUBJECTS.find((s) => s.id === id);
+      if (!subj) return;
+      currentSubjectId = id;
+
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchResults").classList.remove("active");
+      document.getElementById("homeView").classList.add("hidden");
+
+      const detailView = document.getElementById("detailView");
+      detailView.style.setProperty("--subj-color", subj.color);
+      detailView.classList.add("active");
+
+      const st = subjectStats(subj);
+      const header = document.getElementById("detailHeader");
+      header.innerHTML = `
+        <div class="detail-title-row">
+          <div class="icon-box">${iconSvg(subj.icon)}</div>
+          <div>
+            <h2>${subj.title}</h2>
+            <p>${subj.desc}${subj.wip ? "" : ` · ${st.done}/${st.total} concluídos (${st.pct}%)`}</p>
+          </div>
+        </div>
+        <button id="btnBack" type="button">← Voltar às trilhas</button>
+      `;
+      document.getElementById("btnBack").addEventListener("click", closeSubject);
+
+      const content = document.getElementById("detailContent");
+      content.innerHTML = "";
+
+      if (subj.wip) {
+        content.innerHTML = `
+          <div class="wip-banner">
+            <h3>Tela em construção</h3>
+            <p>Este espaço está reservado para os tópicos de ${subj.title}.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const listEl = document.createElement("div");
+      listEl.className = "topics-list";
+
+      subj.topics.forEach((topic, tIdx) => {
+        const hasSubs = topic.subs && topic.subs.length > 0;
+        const item = document.createElement("div");
+        item.className = "topic-item";
+
+        const subDone = hasSubs
+          ? topic.subs.filter((_, sIdx) => checkedSet.has(`${subj.id}::${tIdx}::${sIdx}`)).length
+          : 0;
+        const singleKey = `${subj.id}::${tIdx}`;
+        const singleChecked = !hasSubs && checkedSet.has(singleKey);
+
+        const rightLabel = hasSubs
+          ? `${subDone}/${topic.subs.length}`
+          : (singleChecked ? "Concluído" : "Pendente");
+
+        const topHdr = document.createElement("div");
+        topHdr.className = "topic-header";
+        topHdr.innerHTML = `
+          <div class="topic-left">
+            <span class="topic-num">${topic.num}</span>
+            <span class="topic-name">${topic.title}</span>
+          </div>
+          <div class="topic-right">
+            <span>${rightLabel}</span>
+            <span class="chevron">▼</span>
+          </div>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "topic-body";
+
+        if (hasSubs) {
+          topic.subs.forEach((sub, sIdx) => {
+            const key = `${subj.id}::${tIdx}::${sIdx}`;
+            const isChecked = checkedSet.has(key);
+            const row = document.createElement("label");
+            row.className = "subtopic-row";
+            row.innerHTML = `
+              <input type="checkbox" ${isChecked ? "checked" : ""} />
+              <span class="subtopic-code">${sub.code}</span>
+              <span class="${isChecked ? "checked-label" : ""}">${sub.text}</span>
+            `;
+            const cb = row.querySelector("input");
+            cb.addEventListener("change", () => {
+              if (cb.checked) checkedSet.add(key);
+              else checkedSet.delete(key);
+              saveProgress();
+              updateGlobalStats();
+              renderHome();
+              openSubject(subj.id);
+            });
+            body.appendChild(row);
+          });
+        } else {
+          const row = document.createElement("label");
+          row.className = "single-check-row";
+          row.innerHTML = `
+            <input type="checkbox" ${singleChecked ? "checked" : ""} />
+            <span class="${singleChecked ? "checked-label" : ""}">Marcar este tópico como estudado</span>
+          `;
+          const cb = row.querySelector("input");
+          cb.addEventListener("change", () => {
+            if (cb.checked) checkedSet.add(singleKey);
+            else checkedSet.delete(singleKey);
+            saveProgress();
+            updateGlobalStats();
+            renderHome();
+            openSubject(subj.id);
+          });
+          body.appendChild(row);
+        }
+
+        topHdr.addEventListener("click", () => {
+          item.classList.toggle("open");
+        });
+
+        item.appendChild(topHdr);
+        item.appendChild(body);
+        listEl.appendChild(item);
+      });
+
+      content.appendChild(listEl);
+    }
+
+    function closeSubject() {
+      currentSubjectId = null;
+      document.getElementById("detailView").classList.remove("active");
+      document.getElementById("homeView").classList.remove("hidden");
+      renderHome();
+      updateGlobalStats();
+    }
+
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      const box = document.getElementById("searchResults");
+      if (!q) {
+        box.classList.remove("active");
+        box.innerHTML = "";
+        return;
+      }
+
+      const matches = [];
+      SUBJECTS.forEach((s) => {
+        if (s.wip) return;
+        s.topics.forEach((t) => {
+          if (t.title.toLowerCase().includes(q)) {
+            matches.push({ subject: s, label: `${t.num}. ${t.title}` });
+          }
+          (t.subs || []).forEach((sub) => {
+            if (sub.text.toLowerCase().includes(q)) {
+              matches.push({ subject: s, label: `${sub.code} ${sub.text} (${t.title})` });
+            }
+          });
+        });
+      });
+
+      box.classList.add("active");
+      if (!matches.length) {
+        box.innerHTML = `<div class="empty-msg">Nenhum conteúdo encontrado para "${query}".</div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="group-title">RESULTADOS DA BUSCA (${matches.length})</div>`;
+      const wrap = document.createElement("div");
+      wrap.className = "topics-list";
+      matches.slice(0, 30).forEach((m) => {
+        const card = document.createElement("div");
+        card.className = "topic-item";
+        card.style.cursor = "pointer";
+        card.innerHTML = `
+          <div class="topic-header">
+            <div class="topic-left">
+              <strong style="color:${m.subject.color}">${m.subject.title}:</strong>
+              <span class="topic-name">${m.label}</span>
+            </div>
+            <span style="font-size:0.82rem;color:var(--muted)">Abrir →</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openSubject(m.subject.id));
+        wrap.appendChild(card);
+      });
+      box.appendChild(wrap);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark") document.body.classList.add("dark");
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        localStorage.setItem(THEME_KEY, document.body.classList.contains("dark") ? "dark" : "light");
+      });
+    }
+
+    function initActions() {
+      document.getElementById("searchInput").addEventListener("input", (e) => handleSearch(e.target.value));
+
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify([...checkedSet], null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "progresso_trilhas.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      const fileInput = document.getElementById("importFile");
+      document.getElementById("btnImport").addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const arr = JSON.parse(reader.result);
+            if (!Array.isArray(arr)) throw new Error("Formato inválido");
+            checkedSet = new Set(arr.filter((x) => typeof x === "string"));
+            saveProgress();
+            updateGlobalStats();
+            renderHome();
+            if (currentSubjectId) openSubject(currentSubjectId);
+            alert("Progresso importado com sucesso.");
+          } catch (_) {
+            alert("Arquivo JSON inválido.");
+          }
+          fileInput.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        if (!confirm("Deseja limpar todas as marcações de estudo?")) return;
+        checkedSet.clear();
+        saveProgress();
+        updateGlobalStats();
+        renderHome();
+        if (currentSubjectId) openSubject(currentSubjectId);
+      });
+    }
+
+    loadProgress();
+    initTheme();
+    initActions();
+    renderHome();
+    updateGlobalStats();
+  </script>
+</body>
+</html>
